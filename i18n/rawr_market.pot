@@ -1,0 +1,221 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rawr_market
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 19:21+0000\n"
+"PO-Revision-Date: 2026-12-13 19:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: rawr_market
+#: model:ir.module.module,description:base.module_rawr_market
+msgid ""
+"=======================================\n"
+"RawR Market\n"
+"=======================================\n"
+"\n"
+".. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png\n"
+"    :alt: Beta\n"
+".. |badge2| image:: https://img.shields.io/badge/maturity-Stable/Production-green.png\n"
+"    :alt: Stable\n"
+".. |badge3| image:: https://img.shields.io/badge/licence-OPL--1-blue.png\n"
+"    :alt: License: OPL-1\n"
+"\n"
+"\n"
+"|badge1| |badge2| |badge3|\n"
+"\n"
+"Module function description ..... \n"
+"\n"
+"**Table of contents**\n"
+"\n"
+".. contents::\n"
+"   :local:\n"
+"\n"
+"Install\n"
+"=======\n"
+"\n"
+"No special installation is required\n"
+"\n"
+"Configuration\n"
+"=============\n"
+"\n"
+"No need to configure\n"
+"\n"
+"Usage\n"
+"=====\n"
+"\n"
+"--\n"
+"\n"
+"Known issues / Roadmap\n"
+"======================\n"
+"\n"
+"--\n"
+"\n"
+"\n"
+"Bug Tracker\n"
+"===========\n"
+"\n"
+"In case of trouble, please check there if your issue has already been reported.\n"
+"\n"
+"Do not contact contributors directly about support or help with technical issues.\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Authors\n"
+"~~~~~~~\n"
+"\n"
+"Contributors\n"
+"~~~~~~~~~~~~\n"
+"\n"
+"Maintainers\n"
+"~~~~~~~~~~~\n"
+"\n"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__create_uid
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__create_uid
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__create_date
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__create_date
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.module.module,summary:base.module_rawr_market
+msgid "Custom module for Rawr Market"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__display_name
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__display_name
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__event_id
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__event_id
+msgid "Event"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__date
+msgid "Event Date"
+msgstr ""
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Event Details"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model,name:rawr_market.model_rawr_event_image
+msgid "Event Gallery Image"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__event_image_ids
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Event Images"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__location
+msgid "Event Location"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__name
+msgid "Event Name"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model,name:rawr_market.model_rawr_event_promo_image
+msgid "Event Promo Image"
+msgstr ""
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Event name"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.actions.act_window,name:rawr_market.rawr_event_action
+#: model:ir.ui.menu,name:rawr_market.rawr_event_menu
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_calendar
+msgid "Events"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__id
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__id
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__id
+msgid "ID"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__image
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__image
+msgid "Image"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__is_published
+msgid "Is Published?"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__write_uid
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__write_uid
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__write_date
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__write_date
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__poster
+msgid "Poster Image"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__promo_image_ids
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Promo Images"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.module.module,shortdesc:base.module_rawr_market
+#: model:ir.ui.menu,name:rawr_market.rawr_market_menu_root
+msgid "RawR Market"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model,name:rawr_market.model_rawr_event
+msgid "RawR Market Event"
+msgstr ""
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Visibility"
+msgstr ""
