@@ -14,7 +14,7 @@ class EventController(http.Controller):
         auth='public',
         methods=['GET']
     )
-    def get_events(self) -> http.response:
+    def get_events(self) -> http.response.Response:
         events: list[Event] = request.env['rawr.event'].sudo().search([('is_published', '=', True)])
 
         data = []

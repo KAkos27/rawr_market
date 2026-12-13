@@ -10,7 +10,7 @@ class Event(models.Model):
     date = fields.Datetime(string='Event Date', required=True)
     is_published = fields.Boolean(string='Is Published?', default=False)
 
-    poster = fields.Image(string='Poster Image', required=True)
+    poster = fields.Image(string='Poster Image', required=True, public=True)
     promo_image_ids = fields.One2many(
         comodel_name='rawr.event.promo.image',
         inverse_name='event_id',
@@ -21,3 +21,9 @@ class Event(models.Model):
         inverse_name='event_id',
         string='Event Images'
     )
+
+    def _can_return_content(self, field_name=None, access_token=None):
+        if field_name == 'poster' and self.sudo().is_published:
+            return True
+
+        return super()._can_return_content(field_name, access_token)
