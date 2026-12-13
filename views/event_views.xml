@@ -65,7 +65,8 @@
     <field name="view_mode">list,form</field>
   </record>
 
-  <menuitem id="rawr_market_menu_root" name="RawR Market" sequence="10" />
+  <menuitem id="rawr_market_menu_root" name="RawR Market" sequence="10"
+    web_icon="rawr_market,static/description/icon.png" />
   <menuitem id="rawr_event_menu" name="Events" parent="rawr_market_menu_root"
     action="rawr_event_action" sequence="10" />
 </odoo>
