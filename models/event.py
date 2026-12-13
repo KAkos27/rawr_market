@@ -10,7 +10,7 @@ class Event(models.Model):
     date = fields.Datetime(string='Event Date', required=True)
     is_published = fields.Boolean(string='Is Published?', default=False)
 
-    poster = fields.Image(string='Poster Image', required=True, public=True)
+    poster = fields.Image(string='Poster Image', required=True)
     promo_image_ids = fields.One2many(
         comodel_name='rawr.event.promo.image',
         inverse_name='event_id',
