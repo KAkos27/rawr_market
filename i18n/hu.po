@@ -428,3 +428,30 @@ msgstr "A szavazat feldolgozása folyamatban van. Próbáld újra."
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__is_voting_open
 msgid "Voting Open"
 msgstr "Szavazás nyitva"
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__event_start
+msgid "Event Start"
+msgstr "Esemény kezdete"
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__event_end
+msgid "Event End"
+msgstr "Esemény vége"
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__description
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Description"
+msgstr "Leírás"
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Describe the event..."
+msgstr "Írd le az eseményt..."
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event.py:0
+msgid "The event end cannot be before its start."
+msgstr "Az esemény vége nem lehet a kezdete előtt."

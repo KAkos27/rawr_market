@@ -1,7 +1,7 @@
 {
     'name': 'RawR Market',
     'summary': 'Custom module for Rawr Market',
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.0.2',
 
     'author': 'Akos Kosztolanyi',
     'company': 'RawR Market',

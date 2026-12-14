@@ -6,7 +6,8 @@
     <field name="arch" type="xml">
       <list>
         <field name="name" />
-        <field name="date" />
+        <field name="event_start" />
+        <field name="event_end" />
         <field name="location" />
         <field name="is_published" widget="boolean_toggle" />
       </list>
@@ -17,7 +18,7 @@
     <field name="name">rawr.event.calendar</field>
     <field name="model">rawr.event</field>
     <field name="arch" type="xml">
-      <calendar string="Events" date_start="date" mode="month" quick_create="0" event_limit="5">
+      <calendar string="Events" date_start="event_start" date_stop="event_end" mode="month" quick_create="0" event_limit="5">
         <field name="name" />
         <field name="location" />
         <field name="is_published" />
@@ -41,7 +42,8 @@
           </div>
           <group>
             <group string="Event Details">
-              <field name="date" />
+              <field name="event_start" />
+              <field name="event_end" />
               <field name="location" />
             </group>
             <group string="Visibility">
@@ -50,6 +52,9 @@
             </group>
           </group>
           <notebook>
+            <page string="Description" name="description">
+              <field name="description" placeholder="Describe the event..." />
+            </page>
             <page string="Promo Images" name="promo_images">
               <field name="promo_image_ids">
                 <list editable="bottom">

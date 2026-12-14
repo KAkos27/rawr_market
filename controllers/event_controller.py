@@ -215,7 +215,9 @@ class EventController(http.Controller):
         return {
             'id': event.id,
             'name': event.name,
-            'date': event.date.isoformat(),
+            'event_start': event.event_start.isoformat(),
+            'event_end': event.event_end.isoformat(),
+            'description': str(event.description) if event.description else None,
             'poster_url': f'/web/image/rawr.event/{event.id}/poster',
             'promo_images': self._get_images(event, promo=True),
             'event_images': self._get_images(event),
