@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 19:21+0000\n"
-"PO-Revision-Date: 2026-12-13 19:21+0000\n"
+"POT-Creation-Date: 2026-12-14 21:49+0000\n"
+"PO-Revision-Date: 2026-12-14 21:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -82,6 +82,41 @@ msgid ""
 msgstr ""
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__attempt_count
+msgid "Attempt Count"
+msgstr ""
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event_vote.py:0
+msgid "Attempts cannot be reset for a submitted vote."
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__code
+msgid "Code"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__competitor_id
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__competitor_id
+msgid "Competitor"
+msgstr ""
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Competitor Images"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__name
+msgid "Competitor Name"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__create_uid
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__create_uid
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__create_uid
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__create_uid
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__create_uid
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__create_uid
@@ -89,6 +124,9 @@ msgid "Created by"
 msgstr ""
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__create_date
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__create_date
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__create_date
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__create_date
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__create_date
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__create_date
@@ -101,6 +139,9 @@ msgid "Custom module for Rawr Market"
 msgstr ""
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__display_name
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__display_name
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__display_name
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__display_name
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__display_name
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__display_name
@@ -108,6 +149,13 @@ msgid "Display Name"
 msgstr ""
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__email
+msgid "Email"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__event_id
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__event_id
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__event_id
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__event_id
 msgid "Event"
@@ -129,6 +177,7 @@ msgid "Event Gallery Image"
 msgstr ""
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__competitor_image_ids
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__event_image_ids
 #: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
 msgid "Event Images"
@@ -142,6 +191,11 @@ msgstr ""
 #. module: rawr_market
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__name
 msgid "Event Name"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__competitor_ids
+msgid "Event Outfit Competitors"
 msgstr ""
 
 #. module: rawr_market
@@ -162,6 +216,14 @@ msgid "Events"
 msgstr ""
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__expires_at
+msgid "Expires At"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__id
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__id
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__id
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__id
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__id
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__id
@@ -169,17 +231,22 @@ msgid "ID"
 msgstr ""
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__image
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__image
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__image
 msgid "Image"
 msgstr ""
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__is_published
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__is_published
 msgid "Is Published?"
 msgstr ""
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__write_uid
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__write_uid
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__write_uid
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__write_uid
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__write_uid
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__write_uid
@@ -187,10 +254,35 @@ msgid "Last Updated by"
 msgstr ""
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__write_date
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__write_date
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__write_date
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__write_date
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__write_date
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event_vote.py:0
+msgid "No outgoing email server is configured."
+msgstr ""
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event_vote.py:0
+msgid "Only administrators can reset vote attempts."
+msgstr ""
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Outfit Competitor"
+msgstr ""
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Outfit Competitors"
 msgstr ""
 
 #. module: rawr_market
@@ -205,6 +297,11 @@ msgid "Promo Images"
 msgstr ""
 
 #. module: rawr_market
+#: model:ir.model,name:rawr_market.model_event_vote
+msgid "RawR Event Vote"
+msgstr ""
+
+#. module: rawr_market
 #: model:ir.module.module,shortdesc:base.module_rawr_market
 #: model:ir.ui.menu,name:rawr_market.rawr_market_menu_root
 msgid "RawR Market"
@@ -216,6 +313,56 @@ msgid "RawR Market Event"
 msgstr ""
 
 #. module: rawr_market
+#: model:ir.model,name:rawr_market.model_event_competitor
+msgid "Rawr Event Outfit Competitor"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model,name:rawr_market.model_event_competitor_image
+msgid "Rawr Event Outfit Competitor Image"
+msgstr ""
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Reset Attempts"
+msgstr ""
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event_vote.py:0
+msgid "The vote request must have an email and a code."
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.constraint,message:rawr_market.constraint_event_vote_event_email_uniq
+msgid "This email has already requested a code for this event."
+msgstr ""
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event_vote.py:0
+msgid "This vote is being processed. Please try again."
+msgstr ""
+
+#. module: rawr_market
 #: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
 msgid "Visibility"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__voted_at
+msgid "Voted At"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__vote_count
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__vote_ids
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__vote_ids
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Votes"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__is_voting_open
+msgid "Voting Open"
 msgstr ""

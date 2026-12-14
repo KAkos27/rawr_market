@@ -2,3 +2,6 @@ id,name,model_id,group_id/id,operation,domain
 access_rawr_event_user,rawr.event user,rawr.event,base.group_user,crud,
 access_rawr_event_image_user,rawr.event.image user,rawr.event.image,base.group_user,crud,
 access_rawr_event_promo_image_user,rawr.event.promo.image user,rawr.event.promo.image,base.group_user,crud,
+access_event_competitor_user,event.competitor user,event.competitor,base.group_user,crud,
+access_event_competitor_image_user,event.competitor.image user,event.competitor.image,base.group_user,crud,
+access_event_vote_admin,event.vote admin,event.vote,base.group_system,ru,

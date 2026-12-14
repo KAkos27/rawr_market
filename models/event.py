@@ -9,6 +9,7 @@ class Event(models.Model):
     location = fields.Char(string='Event Location', required=True)
     date = fields.Datetime(string='Event Date', required=True)
     is_published = fields.Boolean(string='Is Published?', default=False)
+    is_voting_open = fields.Boolean(string='Voting Open', default=False)
 
     poster = fields.Image(string='Poster Image', required=True)
     promo_image_ids = fields.One2many(
@@ -20,6 +21,18 @@ class Event(models.Model):
         comodel_name='rawr.event.image',
         inverse_name='event_id',
         string='Event Images'
+    )
+
+    competitor_ids = fields.One2many(
+        comodel_name='event.competitor',
+        inverse_name='event_id',
+        string='Event Outfit Competitors'
+    )
+    vote_ids = fields.One2many(
+        comodel_name='event.vote',
+        inverse_name='event_id',
+        string='Votes',
+        groups='base.group_system',
     )
 
     def _can_return_content(self, field_name=None, access_token=None):

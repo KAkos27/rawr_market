@@ -46,6 +46,7 @@
             </group>
             <group string="Visibility">
               <field name="is_published" widget="boolean_toggle" />
+              <field name="is_voting_open" widget="boolean_toggle" />
             </group>
           </group>
           <notebook>
@@ -62,6 +63,45 @@
                 <list editable="bottom">
                   <field name="image" widget="image"
                     options="{'size': [160, 120], 'img_class': 'rounded object-fit-contain'}" />
+                </list>
+              </field>
+            </page>
+            <page string="Outfit Competitors" name="competitors">
+              <field name="competitor_ids">
+                <list>
+                  <field name="name" />
+                  <field name="is_published" widget="boolean_toggle" />
+                  <field name="vote_count" groups="base.group_system" />
+                </list>
+                <form string="Outfit Competitor">
+                  <sheet>
+                    <group>
+                      <field name="name" />
+                      <field name="is_published" widget="boolean_toggle" />
+                      <field name="vote_count" groups="base.group_system" />
+                    </group>
+                    <group string="Competitor Images">
+                      <field name="competitor_image_ids" nolabel="1" colspan="2">
+                        <list editable="bottom">
+                          <field name="image" widget="image"
+                            options="{'size': [160, 120], 'img_class': 'rounded object-fit-contain'}" />
+                        </list>
+                      </field>
+                    </group>
+                  </sheet>
+                </form>
+              </field>
+            </page>
+            <page string="Votes" name="votes" groups="base.group_system">
+              <field name="vote_ids" readonly="1">
+                <list create="0" edit="0" delete="0">
+                  <field name="email" />
+                  <field name="competitor_id" />
+                  <field name="voted_at" />
+                  <field name="attempt_count" />
+                  <field name="expires_at" />
+                  <button name="action_reset_attempt_count" type="object"
+                    string="Reset Attempts" invisible="not attempt_count or voted_at or competitor_id" />
                 </list>
               </field>
             </page>

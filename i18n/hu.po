@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 19:21+0000\n"
+"POT-Creation-Date: 2026-12-14 21:49+0000\n"
 "PO-Revision-Date: 2026-12-13 19:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -144,6 +144,9 @@ msgstr ""
 "\n"
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__create_uid
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__create_uid
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__create_uid
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__create_uid
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__create_uid
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__create_uid
@@ -151,6 +154,9 @@ msgid "Created by"
 msgstr "Létrehozta"
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__create_date
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__create_date
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__create_date
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__create_date
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__create_date
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__create_date
@@ -163,6 +169,9 @@ msgid "Custom module for Rawr Market"
 msgstr "Egyedi modul a RawR Market számára"
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__display_name
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__display_name
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__display_name
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__display_name
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__display_name
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__display_name
@@ -170,6 +179,8 @@ msgid "Display Name"
 msgstr "Megjelenített név"
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__event_id
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__event_id
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__event_id
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__event_id
 msgid "Event"
@@ -191,6 +202,7 @@ msgid "Event Gallery Image"
 msgstr "Esemény galériaképe"
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__competitor_image_ids
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__event_image_ids
 #: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
 msgid "Event Images"
@@ -224,6 +236,9 @@ msgid "Events"
 msgstr "Események"
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__id
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__id
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__id
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__id
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__id
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__id
@@ -231,17 +246,22 @@ msgid "ID"
 msgstr "Azonosító"
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__image
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__image
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__image
 msgid "Image"
 msgstr "Kép"
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__is_published
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__is_published
 msgid "Is Published?"
 msgstr "Közzétéve?"
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__write_uid
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__write_uid
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__write_uid
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__write_uid
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__write_uid
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__write_uid
@@ -249,6 +269,9 @@ msgid "Last Updated by"
 msgstr "Utoljára módosította"
 
 #. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__write_date
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__write_date
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__write_date
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event__write_date
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_image__write_date
 #: model:ir.model.fields,field_description:rawr_market.field_rawr_event_promo_image__write_date
@@ -281,3 +304,127 @@ msgstr "RawR Market esemény"
 #: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
 msgid "Visibility"
 msgstr "Láthatóság"
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__email
+msgid "Email"
+msgstr "E-mail-cím"
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__competitor_id
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__competitor_id
+msgid "Competitor"
+msgstr "Versenyző"
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__attempt_count
+msgid "Attempt Count"
+msgstr "Hibás próbálkozások"
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__expires_at
+msgid "Expires At"
+msgstr "Kód lejárata"
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__voted_at
+msgid "Voted At"
+msgstr "Szavazás időpontja"
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__vote_ids
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__vote_count
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__vote_ids
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Votes"
+msgstr "Szavazatok"
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Reset Attempts"
+msgstr "Próbálkozások nullázása"
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event_vote.py:0
+msgid "Attempts cannot be reset for a submitted vote."
+msgstr "Leadott szavazatnál a próbálkozások nem nullázhatók."
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_vote__code
+msgid "Code"
+msgstr "Kód"
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Competitor Images"
+msgstr "Versenyző képei"
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_event_competitor__name
+msgid "Competitor Name"
+msgstr "Versenyző neve"
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__competitor_ids
+msgid "Event Outfit Competitors"
+msgstr "Az esemény outfitversenyének versenyzői"
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event_vote.py:0
+msgid "No outgoing email server is configured."
+msgstr "Nincs beállítva kimenő levelezőkiszolgáló."
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event_vote.py:0
+msgid "Only administrators can reset vote attempts."
+msgstr "Csak az adminisztrátorok nullázhatják a szavazási próbálkozásokat."
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Outfit Competitor"
+msgstr "Outfitversenyző"
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Outfit Competitors"
+msgstr "Outfitversenyzők"
+
+#. module: rawr_market
+#: model:ir.model,name:rawr_market.model_event_vote
+msgid "RawR Event Vote"
+msgstr "RawR eseményszavazat"
+
+#. module: rawr_market
+#: model:ir.model,name:rawr_market.model_event_competitor
+msgid "Rawr Event Outfit Competitor"
+msgstr "RawR esemény outfitversenyzője"
+
+#. module: rawr_market
+#: model:ir.model,name:rawr_market.model_event_competitor_image
+msgid "Rawr Event Outfit Competitor Image"
+msgstr "RawR esemény outfitversenyzőjének képe"
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event_vote.py:0
+msgid "The vote request must have an email and a code."
+msgstr "A szavazási kérelemnek e-mail-címet és kódot is tartalmaznia kell."
+
+#. module: rawr_market
+#: model:ir.model.constraint,message:rawr_market.constraint_event_vote_event_email_uniq
+msgid "This email has already requested a code for this event."
+msgstr "Ehhez az eseményhez ezzel az e-mail-címmel már kértek kódot."
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event_vote.py:0
+msgid "This vote is being processed. Please try again."
+msgstr "A szavazat feldolgozása folyamatban van. Próbáld újra."
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__is_voting_open
+msgid "Voting Open"
+msgstr "Szavazás nyitva"
