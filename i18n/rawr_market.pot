@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 21:49+0000\n"
-"PO-Revision-Date: 2026-12-14 21:49+0000\n"
+"POT-Creation-Date: 2026-12-15 22:39+0000\n"
+"PO-Revision-Date: 2026-12-15 22:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -82,6 +82,12 @@ msgid ""
 msgstr ""
 
 #. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event_vote.py:0
+msgid "A submitted vote cannot be released."
+msgstr ""
+
+#. module: rawr_market
 #: model:ir.model.fields,field_description:rawr_market.field_event_vote__attempt_count
 msgid "Attempt Count"
 msgstr ""
@@ -139,6 +145,17 @@ msgid "Custom module for Rawr Market"
 msgstr ""
 
 #. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Describe the event..."
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__description
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Description"
+msgstr ""
+
+#. module: rawr_market
 #: model:ir.model.fields,field_description:rawr_market.field_event_competitor__display_name
 #: model:ir.model.fields,field_description:rawr_market.field_event_competitor_image__display_name
 #: model:ir.model.fields,field_description:rawr_market.field_event_vote__display_name
@@ -162,13 +179,13 @@ msgid "Event"
 msgstr ""
 
 #. module: rawr_market
-#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__date
-msgid "Event Date"
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Event Details"
 msgstr ""
 
 #. module: rawr_market
-#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
-msgid "Event Details"
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__event_end
+msgid "Event End"
 msgstr ""
 
 #. module: rawr_market
@@ -201,6 +218,11 @@ msgstr ""
 #. module: rawr_market
 #: model:ir.model,name:rawr_market.model_rawr_event_promo_image
 msgid "Event Promo Image"
+msgstr ""
+
+#. module: rawr_market
+#: model:ir.model.fields,field_description:rawr_market.field_rawr_event__event_start
+msgid "Event Start"
 msgstr ""
 
 #. module: rawr_market
@@ -272,6 +294,12 @@ msgstr ""
 #. module: rawr_market
 #. odoo-python
 #: code:addons/rawr_market/models/event_vote.py:0
+msgid "Only administrators can release vote requests."
+msgstr ""
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event_vote.py:0
 msgid "Only administrators can reset vote attempts."
 msgstr ""
 
@@ -324,7 +352,23 @@ msgstr ""
 
 #. module: rawr_market
 #: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Release Request"
+msgstr ""
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
+msgid "Release this request? Its code will stop working and the voter can request a new one."
+msgstr ""
+
+#. module: rawr_market
+#: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
 msgid "Reset Attempts"
+msgstr ""
+
+#. module: rawr_market
+#. odoo-python
+#: code:addons/rawr_market/models/event.py:0
+msgid "The event end cannot be before its start."
 msgstr ""
 
 #. module: rawr_market

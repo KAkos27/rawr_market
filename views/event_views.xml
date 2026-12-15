@@ -107,6 +107,9 @@
                   <field name="expires_at" />
                   <button name="action_reset_attempt_count" type="object"
                     string="Reset Attempts" invisible="not attempt_count or voted_at or competitor_id" />
+                  <button name="action_release_vote_request" type="object"
+                    string="Release Request" invisible="voted_at or competitor_id"
+                    confirm="Release this request? Its code will stop working and the voter can request a new one." />
                 </list>
               </field>
             </page>

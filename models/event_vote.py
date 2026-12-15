@@ -50,6 +50,19 @@ class EventVote(models.Model):
             raise UserError(self.env._('Attempts cannot be reset for a submitted vote.'))
         vote.write({'attempt_count': 0})
 
+    def action_release_vote_request(self):
+        self.ensure_one()
+        if not self.env.user.has_group('base.group_system'):
+            raise AccessError(self.env._('Only administrators can release vote requests.'))
+        self.check_access('write')
+        vote = self.try_lock_for_update()
+        if not vote:
+            raise UserError(self.env._('This vote is being processed. Please try again.'))
+        vote.invalidate_recordset(['voted_at', 'competitor_id'])
+        if vote.voted_at or vote.competitor_id:
+            raise UserError(self.env._('A submitted vote cannot be released.'))
+        vote.sudo().unlink()
+
     def send_code_email(self):
         self.ensure_one()
 

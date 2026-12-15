@@ -3,6 +3,7 @@ from secrets import compare_digest
 from odoo import http, fields
 from odoo.http import request
 from odoo.tools import email_normalize
+from psycopg2.errors import UniqueViolation
 
 from ..models.event import Event
 from ..models.event_image import EventImage
@@ -53,14 +54,14 @@ class EventController(http.Controller):
 
         if not isinstance(data, dict) or not isinstance(data.get('email'), str):
             return request.make_json_response(
-                {'error': 'Érvénytelen kérés.'},
+                {'error': 'Érvénytelen kérés.', 'error_code': 'INVALID_REQUEST'},
                 status=400,
             )
 
         email = email_normalize(data['email'])
         if not email:
             return request.make_json_response(
-                {'error': 'Érvénytelen e-mail-cím.'},
+                {'error': 'Érvénytelen e-mail-cím.', 'error_code': 'INVALID_EMAIL'},
                 status=400,
             )
 
@@ -71,7 +72,10 @@ class EventController(http.Controller):
         ], limit=1)
 
         if not event:
-            raise request.not_found()
+            return request.make_json_response(
+                {'error': 'A szavazás nem érhető el.', 'error_code': 'VOTING_UNAVAILABLE'},
+                status=404,
+            )
 
         vote_model: EventVote = request.env['event.vote'].sudo()
         existing_vote = vote_model.search([
@@ -81,18 +85,29 @@ class EventController(http.Controller):
 
         if existing_vote:
             return request.make_json_response(
-                {'error': 'Ehhez az eseményhez ezzel az e-mail-címmel már kértek kódot.'},
+                {'error': 'Ehhez az eseményhez ezzel az e-mail-címmel már kértek kódot.',
+                 'error_code': 'CODE_ALREADY_REQUESTED'},
                 status=409,
             )
 
-        vote: EventVote = vote_model.create({
-            'event_id': event.id,
-            'email': email,
-            'expires_at': fields.Datetime.add(
-                fields.Datetime.now(),
-                minutes=10,
-            ),
-        })
+        try:
+            with request.env.cr.savepoint():
+                vote: EventVote = vote_model.create({
+                    'event_id': event.id,
+                    'email': email,
+                    'expires_at': fields.Datetime.add(
+                        fields.Datetime.now(),
+                        minutes=10,
+                    ),
+                })
+        except UniqueViolation as exc:
+            if exc.diag.constraint_name != 'event_vote_event_email_uniq':
+                raise
+            return request.make_json_response(
+                {'error': 'Ehhez az eseményhez ezzel az e-mail-címmel már kértek kódot.',
+                 'error_code': 'CODE_ALREADY_REQUESTED'},
+                status=409,
+            )
 
         vote.send_code_email()
 
@@ -115,7 +130,7 @@ class EventController(http.Controller):
            or not isinstance(data.get('code'), str)\
            or type(data.get('competitor_id')) is not int:
             return request.make_json_response(
-                {'error': 'Érvénytelen kérés.'},
+                {'error': 'Érvénytelen kérés.', 'error_code': 'INVALID_REQUEST'},
                 status=400,
             )
 
@@ -124,13 +139,13 @@ class EventController(http.Controller):
         competitor_id = data['competitor_id']
         if not email:
             return request.make_json_response(
-                {'error': 'Érvénytelen e-mail-cím.'},
+                {'error': 'Érvénytelen e-mail-cím.', 'error_code': 'INVALID_EMAIL'},
                 status=400,
             )
 
         if len(code) != 6 or not code.isascii() or not code.isdigit():
             return request.make_json_response(
-                {'error': 'A kódnak 6 számjegyből kell állnia.'},
+                {'error': 'A kódnak 6 számjegyből kell állnia.', 'error_code': 'INVALID_CODE_FORMAT'},
                 status=400,
             )
 
@@ -141,7 +156,10 @@ class EventController(http.Controller):
         ], limit=1)
 
         if not event:
-            raise request.not_found()
+            return request.make_json_response(
+                {'error': 'A szavazás nem érhető el.', 'error_code': 'VOTING_UNAVAILABLE'},
+                status=404,
+            )
 
         vote_model: EventVote = request.env['event.vote'].sudo()
         vote: EventVote = vote_model.search([
@@ -151,14 +169,14 @@ class EventController(http.Controller):
 
         if not vote:
             return request.make_json_response(
-                {'error': 'Hibás e-mail-cím vagy kód.'},
+                {'error': 'Hibás e-mail-cím vagy kód.', 'error_code': 'INVALID_CODE'},
                 status=400,
             )
 
         vote = vote.try_lock_for_update()
         if not vote:
             return request.make_json_response(
-                {'error': 'A kérés feldolgozás alatt van. Próbáld újra.'},
+                {'error': 'A kérés feldolgozás alatt van. Próbáld újra.', 'error_code': 'VOTE_BUSY'},
                 status=409,
             )
 
@@ -168,26 +186,31 @@ class EventController(http.Controller):
 
         if vote.voted_at:
             return request.make_json_response(
-                {'error': 'Ezzel az e-mail-címmel már szavaztak.'},
+                {'error': 'Ezzel az e-mail-címmel már szavaztak.', 'error_code': 'ALREADY_VOTED'},
                 status=409,
             )
 
         if vote.attempt_count >= 5:
             return request.make_json_response(
-                {'error': 'Túl sok hibás próbálkozás.'},
+                {'error': 'Túl sok hibás próbálkozás.', 'error_code': 'TOO_MANY_ATTEMPTS'},
                 status=409,
             )
 
         if not vote.expires_at or vote.expires_at <= fields.Datetime.now():
             return request.make_json_response(
-                {'error': 'A kód lejárt.'},
+                {'error': 'A kód lejárt.', 'error_code': 'CODE_EXPIRED'},
                 status=409,
             )
 
         if not vote.code or not compare_digest(vote.code, code):
             vote.attempt_count += 1
+            if vote.attempt_count >= 5:
+                return request.make_json_response(
+                    {'error': 'Túl sok hibás próbálkozás.', 'error_code': 'TOO_MANY_ATTEMPTS'},
+                    status=409,
+                )
             return request.make_json_response(
-                {'error': 'Hibás e-mail-cím vagy kód.'},
+                {'error': 'Hibás e-mail-cím vagy kód.', 'error_code': 'INVALID_CODE'},
                 status=400,
             )
 
@@ -198,7 +221,7 @@ class EventController(http.Controller):
         ], limit=1)
         if not competitor:
             return request.make_json_response(
-                {'error': 'Érvénytelen versenyző.'},
+                {'error': 'Érvénytelen versenyző.', 'error_code': 'INVALID_COMPETITOR'},
                 status=400,
             )
 
@@ -215,9 +238,11 @@ class EventController(http.Controller):
         return {
             'id': event.id,
             'name': event.name,
+            'location': event.location,
             'event_start': event.event_start.isoformat(),
             'event_end': event.event_end.isoformat(),
             'description': str(event.description) if event.description else None,
+            'is_voting_open': event.is_voting_open,
             'poster_url': f'/web/image/rawr.event/{event.id}/poster',
             'promo_images': self._get_images(event, promo=True),
             'event_images': self._get_images(event),
