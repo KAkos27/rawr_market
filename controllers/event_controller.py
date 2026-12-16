@@ -19,12 +19,14 @@ class EventController(http.Controller):
         auth='public',
         methods=['GET']
     )
-    def get_events(self) -> http.Response:
+    def get_events(self, lang='hu') -> http.Response:
+        if lang not in ('hu', 'en'):
+            return request.make_json_response({'error': 'Unsupported language.'}, status=400)
         events: list[Event] = request.env['rawr.event'].sudo().search([('is_published', '=', True)])
 
         data = []
         for event in events:
-            data.append(self._create_event_dict(event))
+            data.append(self._create_event_dict(event, lang))
         return request.make_json_response(data)
 
     @http.route(
@@ -33,14 +35,16 @@ class EventController(http.Controller):
         auth='public',
         methods=['GET']
     )
-    def get_event(self, event_id: int) -> http.Response:
+    def get_event(self, event_id: int, lang='hu') -> http.Response:
+        if lang not in ('hu', 'en'):
+            return request.make_json_response({'error': 'Unsupported language.'}, status=400)
         event: Event = request.env['rawr.event'].sudo().search([
             ('is_published', '=', True),
             ('id', '=', event_id)])
         if not event:
             raise request.not_found()
 
-        return request.make_json_response(self._create_event_dict(event))
+        return request.make_json_response(self._create_event_dict(event, lang))
 
     @http.route(
         '/api/events/<int:event_id>/vote-code',
@@ -234,20 +238,48 @@ class EventController(http.Controller):
             'message': 'A szavazatodat rögzítettük.',
         })
 
-    def _create_event_dict(self, event: Event) -> dict:
+    def _create_event_dict(self, event: Event, lang='hu') -> dict:
+        name, name_lang, name_languages = self._localized_field(event, 'name', lang)
+        description, description_lang, description_languages = self._localized_field(event, 'description', lang)
+        available_languages = [language for language in ('hu', 'en')
+                               if language in name_languages
+                               and (not description or language in description_languages)]
+        field_languages = {name_lang}
+        if description:
+            field_languages.add(description_lang)
+        content_language = next(iter(field_languages)) if len(field_languages) == 1 else 'mixed'
         return {
             'id': event.id,
-            'name': event.name,
+            'name': name,
+            'content_language': content_language,
+            'name_language': name_lang,
+            'description_language': description_lang,
+            'available_languages': available_languages,
             'location': event.location,
             'event_start': event.event_start.isoformat(),
             'event_end': event.event_end.isoformat(),
-            'description': str(event.description) if event.description else None,
+            'description': str(description) if description else None,
             'is_voting_open': event.is_voting_open,
             'poster_url': f'/web/image/rawr.event/{event.id}/poster',
             'promo_images': self._get_images(event, promo=True),
             'event_images': self._get_images(event),
             'competitors': self._get_competitors(event)
         }
+
+    @staticmethod
+    def _localized_field(event: Event, field_name: str, lang: str):
+        translations = event._get_stored_translations(field_name) or {}
+        hu = translations.get('hu_HU') or None
+        en = translations.get('en_US') or None
+        # Odoo seeds en_US with the initial Hungarian value when a record is
+        # created in Hungarian or converted from an untranslated column. An
+        # identical source therefore cannot prove an English translation exists.
+        if hu and en == hu:
+            en = None
+        values = {'hu': hu, 'en': en}
+        languages = [language for language in ('hu', 'en') if values[language]]
+        selected = lang if values[lang] else ('en' if lang == 'hu' else 'hu')
+        return values[selected], selected, languages
 
     def _get_images(self, event: Event, promo: bool = False) -> list[str]:
         images = []

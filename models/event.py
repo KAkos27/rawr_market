@@ -6,13 +6,18 @@ class Event(models.Model):
     _name = 'rawr.event'
     _description = 'RawR Market Event'
 
-    name = fields.Char(string='Event Name', required=True)
+    name = fields.Char(string='Event Name', required=True, translate=True)
     location = fields.Char(string='Event Location', required=True)
     event_start = fields.Datetime(string='Event Start', required=True)
     event_end = fields.Datetime(string='Event End', required=True)
-    description = fields.Html(string='Description')
+    description = fields.Html(string='Description', translate=True)
     is_published = fields.Boolean(string='Is Published?', default=False)
     is_voting_open = fields.Boolean(string='Voting Open', default=False)
+
+    _single_open_voting = models.UniqueIndex(
+        '(is_voting_open) WHERE is_voting_open IS TRUE',
+        'Only one event can have voting open at a time. Close the other vote first.',
+    )
 
     poster = fields.Image(string='Poster Image', required=True)
     promo_image_ids = fields.One2many(

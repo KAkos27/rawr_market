@@ -405,6 +405,11 @@ msgid "Only administrators can reset vote attempts."
 msgstr "Csak az adminisztrátorok nullázhatják a szavazási próbálkozásokat."
 
 #. module: rawr_market
+#: model:ir.model.constraint,message:rawr_market.constraint_rawr_event_single_open_voting
+msgid "Only one event can have voting open at a time. Close the other vote first."
+msgstr "Egyszerre csak egy eseményen lehet nyitott szavazás. Előbb zárd le a másik szavazást."
+
+#. module: rawr_market
 #: model_terms:ir.ui.view,arch_db:rawr_market.rawr_event_view_form
 msgid "Outfit Competitor"
 msgstr "Outfitversenyző"
